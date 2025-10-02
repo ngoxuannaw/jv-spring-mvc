@@ -8,6 +8,9 @@ public class User {
     private String address;
     private String phone;
 
+    public User() {
+    }
+
     public long getId() {
         return id;
     }
