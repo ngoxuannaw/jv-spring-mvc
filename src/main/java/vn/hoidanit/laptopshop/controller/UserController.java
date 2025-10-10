@@ -1,5 +1,7 @@
 package vn.hoidanit.laptopshop.controller;
 
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,6 +27,12 @@ public class UserController {
 
     @RequestMapping("/")
     public String getHomePage(Model model) {
+        List<User> users = this.userService.handleGetAllUser();
+        System.out.println(users);
+
+        List<User> userEmail = this.userService.handleGetUserByEmail("3@gmail.com");
+        System.out.println(userEmail);
+
         model.addAttribute("eric", "test");
         model.addAttribute("namnam", "from controller with model");
         return "hello";
