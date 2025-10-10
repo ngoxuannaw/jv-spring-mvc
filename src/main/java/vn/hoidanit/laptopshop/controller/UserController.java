@@ -15,6 +15,7 @@ import vn.hoidanit.laptopshop.service.UserService;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 public class UserController {
@@ -44,6 +45,14 @@ public class UserController {
         model.addAttribute("users", users);
         return "admin/user/table-user";
 
+    }
+
+    @RequestMapping("/admin/user/{id}")
+    public String getUserDetailPage(Model model, @PathVariable long id) {
+        model.addAttribute("id", id);
+        User users = this.userService.handleShowUserById(id);
+        model.addAttribute("user", users);
+        return "admin/user/show";
     }
 
     @RequestMapping("/admin/user/create") // method GET ( lay data thi dung get , truyen data thi dung post)

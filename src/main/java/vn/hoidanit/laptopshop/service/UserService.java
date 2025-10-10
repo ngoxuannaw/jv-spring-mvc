@@ -28,4 +28,8 @@ public class UserService {
         User eric = this.userRepository.save(user);
         return eric;
     }
+
+    public User handleShowUserById(long id) {
+        return this.userRepository.findById(id).get(0);
+    }
 }
