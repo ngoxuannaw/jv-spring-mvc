@@ -31,7 +31,7 @@
                             </div>
                             <div class="card" style="width: 60rem;">
                                 <div class="card-header">
-                                    UserInfomation
+                                    UserInformation
                                 </div>
                                 <ul class="list-group list-group-flush">
                                     <li class="list-group-item">ID: ${id}</li>
@@ -40,6 +40,7 @@
                                     <li class="list-group-item">Address: ${user.address}</li>
                                 </ul>
                             </div>
+                            <a href="/admin/user" class="btn btn-success mt-3">Back</a>
                         </div>
 
                     </div>

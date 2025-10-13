@@ -30,6 +30,14 @@ public class UserService {
     }
 
     public User handleShowUserById(long id) {
-        return this.userRepository.findById(id).get(0);
+        return this.userRepository.findById(id);
+    }
+
+    public User handleUpdateUser(User user) {
+        return this.userRepository.save(user);
+    }
+
+    public void handleDeleteUser(long id) {
+        this.userRepository.deleteById(id);
     }
 }
