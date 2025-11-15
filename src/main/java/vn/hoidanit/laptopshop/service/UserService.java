@@ -20,11 +20,11 @@ public class UserService {
         return users;
     }
 
-    public List<User> handleGetUserByEmail(String email) { // lay user theo email
+    public List<User> handleGetUserByEmail(String email) {
         return this.userRepository.findByEmail(email);
     }
 
-    public User handleSaveUser(User user) { // luu user(truyen vao 1 user)
+    public User handleSaveUser(User user) {
         User eric = this.userRepository.save(user);
         return eric;
     }
